@@ -1,16 +1,23 @@
-In the aerospace and automotive sectors, Model-Based Design (MBD) is the undisputed standard for safety-critical control, supported by massive infrastructure budgets that allow engineers to seamlessly transition from desktop simulation to flight-ready silicon. In contrast, the robotics industry faces a critical tooling gap: lacking the funding for bespoke MBD pipelines, startups often find themselves struggling to bridge simulation and reality. Control-rs exists to democratize this high-assurance workflow by minimizing dependencies and maximizing confidence in the code (before and after it is compiled). This will empower lean teams to break free from the FOSS trap and deploy deterministic, explicit control systems that rival those of established industry giants.
+## Overview
 
-Control-rs itself is very basic implementations of common controls design and implementation tools. However, using this wiki and the docs should enable end users to build, deploy, benchmark, debug and test their code. This will require integration with the Embedded Rust ecosystem.
+`control-rs` is a `no-std` Rust crate engineered for the implementation, design, and analysis of feedback control systems. Beyond providing core algorithms, the crate offers the robust infrastructure necessary for deploying and maintaining high-performance, real-time systems.
 
-The development plan is to start by developing a few key robotics components (battery management, motor driver, sensor interface) and assemble them into a system. 
+There are multiple ways to use `control-rs` in projects:
 
-Some example projects are: 
-* RC Car
-* Quadcopter
-* UAV
-* Submersible
-* Rocket
-* Blimp
-* Quadruped
-* Docking station
-* Coffee Brew Monitor
+1. **Model-Based Design:** Construct simulators from analytical models to design and validate theoretical controllers.
+2. **System Identification:** Generate black-box models from telemetry streams to synthesize optimal or robust control laws.
+3. **State Estimation:** Enhance measurement fidelity and frequency in the field through advanced estimators and multi-sensor fusion.
+4. **Educational Reference:** Leverage the documentation and source code as a deep-dive resource for control theory, featuring integrated references throughout the implementation.
+
+## Technical Architecture
+
+`control-rs` provides a comprehensive suite of operations, subprograms, and data structures optimized for bare-metal deployment. The architecture leverages Rust’s **trait system**, **generics**, and **static typing** to ensure memory safety and computational efficiency without a runtime overhead.
+
+* **Polynomials:** Support for univariate functions with generic degrees.
+* **Transfer Functions:** Continuous (-domain) and discrete (-domain) representations for SISO dynamic systems.
+* **State-Space:** The foundational primitive for modern control theory and multi-variable analysis.
+* **Classical Control:** Tools for SISO design and stability analysis.
+* **Modern Control:** MIMO design and analysis utilities powered by high-performance linear algebra.
+* **Robust Control:** Specialized tools for synthesizing controllers resilient to time-varying parameters and model uncertainties (, -synthesis).
+* **Nonlinear Control:** Analysis and design frameworks for systems with multiple equilibria or non-linear dynamics.
+* **Numerical Integration:** High-fidelity methods for system simulation and state propagation.
